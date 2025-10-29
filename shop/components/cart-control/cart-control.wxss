@@ -1,0 +1,14 @@
+.cart-control {
+  display: flex;
+  align-items: center;
+}
+
+.cart-control button {
+  margin: 0 5px;
+}
+
+.cart-control input {
+  width: 40px;
+  text-align: center;
+  font-size: 14px;
+}

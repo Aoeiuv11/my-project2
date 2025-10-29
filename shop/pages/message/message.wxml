@@ -1,0 +1,20 @@
+<view class="container">
+<!-- 顶部橙色标题框 -->
+<view class="header-box">
+    <text class="title">消息</text>
+  </view>
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view wx:for="{{messageList}}" wx:key="id" class="message-item" bindtap="openChat" data-seller="{{item.sellerId}}">
+      <image class="avatar" src="{{item.sellerAvatar}}"></image>
+      <view class="content">
+        <view class="header">
+          <text class="seller">{{item.sellerName}}</text>
+          <text class="time">{{item.lastTime}}</text>
+        </view>
+        <text class="preview">{{item.lastMessage}}</text>
+      </view>
+      <view wx:if="{{item.unread > 0}}" class="badge">{{item.unread}}</view>
+    </view>
+  </view>
+</view>

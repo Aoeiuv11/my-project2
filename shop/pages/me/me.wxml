@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 顶部用户信息区域 -->
+  <view class="user-info">
+    <image src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="info">
+      <text class="name">{{userInfo.nickName || '未登录'}}</text>
+      <view class="coupon-box">
+        <text>优惠券</text>
+        <text class="coupon-count">{{couponCount}}张</text>
+      </view>
+    </view>
+    <button wx:if="{{!userInfo.nickName}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo">登录</button>
+  </view>
+  
+  <!-- 收藏和浏览统计区域 -->
+  <view class="stats-grid">
+    <view class="stats-item">
+      
+      <text class="label">商品收藏</text>
+      <text class="number">{{favoritesCount}}</text>
+    </view>
+    <view class="stats-item">
+      
+      <text class="label">店铺关注</text>
+      <text class="number">{{shopFollowCount}}</text>
+    </view>
+    <view class="stats-item">
+      
+      <text class="label">浏览记录</text>
+      <text class="number">{{browseHistoryCount}}</text>
+    </view>
+  </view>
+  
+  <!-- 分割线 -->
+  <!-- <view class="divider"></view> -->
+  
+  <!-- 订单状态功能区 -->
+  <view class="order-grid">
+    <view class="order-item" bindtap="navigateTo" data-url="/pages/order/order?status=unpaid">
+      <image src="/assets/icons/unpaid.png" class="order-icon"></image>
+      <text>待付款</text>
+    </view>
+    <view class="order-item" bindtap="navigateTo" data-url="/pages/order/order?status=unsent">
+      <image src="/assets/icons/unused.png" class="order-icon"></image>
+      <text>待发货</text>
+    </view>
+    <view class="order-item" bindtap="navigateTo" data-url="/pages/order/order?status=shipped">
+      <image src="/assets/icons/shipped.png" class="order-icon"></image>
+      <text>待收货</text>
+    </view>
+    <view class="order-item" bindtap="navigateTo" data-url="/pages/order/order?status=unreviewed">
+      <image src="/assets/icons/unreviewed.png" class="order-icon"></image>
+      <text>待评价</text>
+    </view>
+    <view class="order-item" bindtap="navigateTo" data-url="/pages/order/order?status=refund">
+      <image src="/assets/icons/refund.png" class="order-icon"></image>
+      <text>退货/售后</text>
+    </view>
+  </view>
+  
+  <!-- 更新后的菜单列表 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="contactService">
+      <image src="/assets/icons/phone.png" class="menu-icon"></image>
+      <text class="menu-text">客服服务</text>
+      <image src="/assets/icons/arrow.png" class="menu-arrow"></image>
+    </view>
+    <view class="menu-item" bindtap="navigateToAddress">
+      <image src="/assets/icons/address.png" class="menu-icon"></image>
+      <text class="menu-text">地址管理</text>
+      <image src="/assets/icons/arrow.png" class="menu-arrow"></image>
+    </view>
+    <view class="menu-item" bindtap="navigateToSettings">
+      <image src="/assets/icons/settings.png" class="menu-icon"></image>
+      <text class="menu-text">设置</text>
+      <image src="/assets/icons/arrow.png" class="menu-arrow"></image>
+    </view>
+  </view>
+</view>

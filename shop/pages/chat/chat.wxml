@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="chat-header">
+    <view class="header-back" bindtap="navigateBack">
+      <image src="/assets/icons/back.png" class="back-icon"></image>
+    </view>
+    <text class="header-title">{{shopName}}</text>
+    <view class="header-empty"></view>
+  </view>
+  <!-- 消息区域 -->
+  <scroll-view 
+    scroll-y 
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+    class="chat-container"
+    style="padding-bottom: 70rpx;" 
+  >
+    <view wx:for="{{messages}}" wx:key="id" id="msg{{index}}">
+      <!-- 对方消息 -->
+      <view wx:if="{{item.type === 'receive'}}" class="chat-item left">
+        <image src="{{sellerAvatar}}" class="avatar"></image>
+        <view class="bubble">{{item.content}}</view>
+      </view>
+      
+      <!-- 自己消息 -->
+      <view wx:if="{{item.type === 'send'}}" class="chat-item right">
+        <view class="bubble">{{item.content}}</view>
+        <image src="{{userAvatar}}" class="avatar"></image>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="input-area fixed-input">
+    <input 
+      placeholder="输入消息..." 
+      class="input" 
+      value="{{inputMsg}}" 
+      bindinput="inputMsgChange"
+      focus="{{inputFocus}}"
+      bindconfirm="sendMessage" 
+    />
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+</view>

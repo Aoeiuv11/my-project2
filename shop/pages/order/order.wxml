@@ -1,0 +1,140 @@
+<view class="order-container">
+<!-- 新增橙色标题栏 -->
+<view class="order-header-bar">
+    <view class="back-btn" bindtap="navigateBack">
+      <image src="/assets/icons/back.png" mode="aspectFit" class="back-icon"></image>
+    </view>
+    <text class="title">订单信息</text>
+  </view>
+  <!-- 顶部状态选项卡 -->
+  <view class="tabs">
+    <scroll-view class="tabs-scroll" scroll-x>
+      <view 
+        wx:for="{{tabs}}" 
+        wx:key="index" 
+        class="tab-item {{currentTab === index ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-index="{{index}}"
+      >
+        <text class="tab-text">{{item.title}}</text>
+        <text class="order-count" wx:if="{{item.count > 0}}">{{item.count}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单内容区域 -->
+  <swiper
+    current="{{currentTab}}"
+    duration="300"
+    bindchange="swiperChange"
+    class="swiper"
+  >
+    <block wx:for="{{tabs}}" wx:key="index">
+      <swiper-item>
+        <scroll-view 
+          scroll-y 
+          class="order-list"
+          refresher-enabled="{{true}}"
+          bindrefresherrefresh="onRefresh"
+          refresher-threshold="100"
+          refresher-default-style="black"
+        >
+          <!-- 下拉刷新 -->
+          <view class="refresher" wx:if="{{refreshing}}">
+            <image src="/assets/icons/loading.gif" class="loading-icon"></image>
+            <text>正在刷新...</text>
+          </view>
+
+          <block wx:if="{{item.orders.length > 0}}">
+            <!-- 订单卡片 -->
+            <view class="order-card" wx:for="{{item.orders}}" wx:key="id">
+              <view class="order-header">
+                <text>订单号: {{item.orderId}}</text>
+                <text>{{item.createTime}}</text>
+              </view>
+              
+              <view class="order-items">
+                <view class="order-item" wx:for="{{item.products}}" wx:key="id">
+                  <image src="{{item.image}}" class="product-image"></image>
+                  <view class="product-info">
+                    <text class="product-name">{{item.name}}</text>
+                    <text class="product-spec">数量: {{item.quantity}}</text>
+                  </view>
+                  <view class="product-price">
+                    <text>¥{{item.price}}</text>
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 修改order-stats部分 -->
+<view class="order-stats">
+  <!-- 新增状态显示 -->
+  <text class="order-status" wx:if="{{item.status === 'completed'}}">已完成</text>
+  <text>共{{item.productCount}}件商品</text>
+  <text>合计: ¥{{item.totalAmount}}</text>
+</view>
+              
+              <!-- 订单操作按钮 -->
+              <view class="order-actions">
+                <button class="action-btn secondary" wx:if="{{item.status === 'unpaid'}}" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+                <button class="action-btn primary" wx:if="{{item.status === 'unpaid'}}" bindtap="payOrder" data-id="{{item.id}}">立即支付</button>
+                
+                <button class="action-btn primary" wx:if="{{item.status === 'shipped'}}" bindtap="confirmReceive" data-id="{{item.id}}">确认收货</button>
+                <button class="action-btn secondary" wx:if="{{item.status === 'shipped'}}" bindtap="viewLogistics" data-id="{{item.id}}">查看物流</button>
+                
+                <button class="action-btn primary" wx:if="{{item.status === 'unused'}}" bindtap="useProduct" data-id="{{item.id}}">立即使用</button>
+                
+                <button class="action-btn primary" wx:if="{{item.status === 'unreviewed'}}" bindtap="reviewOrder" data-id="{{item.id}}">立即评价</button>
+                
+                <button class="action-btn secondary" wx:if="{{item.status === 'refund'}}" bindtap="viewRefundProgress" data-id="{{item.id}}">查看进度</button>
+              </view>
+            </view>
+          </block>
+          
+          <!-- 空状态 -->
+          <view class="empty-box" wx:else>
+            <image src="/assets/images/empty-order.png" class="empty-icon"></image>
+            <text class="empty-text">暂无相关订单</text>
+            <text class="empty-tip">您还没有{{item.title}}订单哦</text>
+            <button class="go-shopping" bindtap="goShopping">去逛逛</button>
+          </view>
+        </scroll-view>
+      </swiper-item>
+    </block>
+  </swiper>
+  <!-- 评价弹窗 -->
+<view wx:if="{{reviewModalVisible}}" class="modal-mask">
+  <view class="review-modal">
+    <view class="modal-header">
+      <text>评价订单</text>
+      <image src="/assets/icons/close.png" class="close-icon" bindtap="hideReviewModal"></image>
+    </view>
+    
+    <view class="rating-section">
+      <text class="rating-title">评分</text>
+      <view class="stars">
+        <block wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+          <image 
+            src="{{reviewRating >= item ? '/assets/icons/star-filled.png' : '/assets/icons/star-empty.png'}}" 
+            class="star" 
+            bindtap="selectRating" 
+            data-rating="{{item}}"
+          />
+        </block>
+      </view>
+    </view>
+    
+    <view class="review-input">
+      <textarea 
+        placeholder="写下您的评价..." 
+        value="{{reviewContent}}" 
+        bindinput="handleReviewInput"
+        maxlength="200"
+        auto-height
+      ></textarea>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitReview">提交评价</button>
+  </view>
+</view>
+</view>

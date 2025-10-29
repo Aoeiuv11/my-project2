@@ -1,0 +1,40 @@
+<view class="container">
+   <!-- 搜索栏 -->
+   <view class="search-bar">
+  <input 
+    placeholder="搜索商品"
+    bindinput="onSearchInput" 
+    bindconfirm="doSearch"   
+    value="{{searchValue}}" 
+    confirm-type="search"
+  />
+  <button 
+    size="mini" 
+    bindtap="doSearch" 
+    loading="{{isSearching}}"
+  >搜索</button>
+</view>
+  <swiper class="banner-swiper" indicator-dots autoplay interval="3000">
+    <swiper-item wx:for="{{bannerList}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-image"></image>
+    </swiper-item>
+  </swiper>
+  <scroll-view scroll-y class="goods-list">
+    <block wx:for="{{goodsList}}" wx:key="id">
+      <view class="goods-item" bindtap="navigateToDetail" data-id="{{item.id}}" data-index="{{index}}" data-item="{{item}}" >
+        <image src="{{item.image}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <text class="goods-title">{{item.name}}</text>
+          <view class="goods-price">
+            <text>¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+          </view>
+          <text class="goods-content">{{item.content}}</text>
+        </view>
+        <view class="add-cart" catchtap="addToCart" data-item="{{item}}">
+          <text>+</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

@@ -1,0 +1,70 @@
+.container {
+  padding-bottom: 60px;
+  padding-top: 0;
+}
+
+.goods-img{
+  padding-top: 20px;
+}
+
+.goods-info {
+  padding: 15px;
+  background: #fff;
+}
+
+.price-section {
+  display: flex;
+  align-items: baseline;
+}
+
+.price {
+  font-size: 24px;
+  color: #ff6700;
+}
+
+.original-price {
+  font-size: 14px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 10px;
+}
+
+.title {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.desc {
+  font-size: 14px;
+  color: #666;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  height: 50px;
+}
+
+.action-bar button {
+  flex: 1;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+}
+
+.add-cart {
+  background: #ff9500;
+  color: #fff;
+}
+
+.buy-now {
+  background: #ff6700;
+  color: #fff;
+}

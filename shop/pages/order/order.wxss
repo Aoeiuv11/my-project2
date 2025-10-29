@@ -1,0 +1,388 @@
+/* 整体容器 */
+.order-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+/* 新增样式 */
+.order-header-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  background-color: #ff9900; /* 橙色背景 */
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  z-index: 100;
+  box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.1);
+}
+
+.back-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-right: 60rpx; /* 平衡左侧按钮空间 */
+}
+
+/* 选项卡样式 */
+.tabs {
+  position: sticky;
+  padding-top: 80rpx;
+  top: 0;
+  z-index: 99;
+  background: white;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+  height: 100rpx;
+  line-height: 100rpx;
+}
+
+.tab-item {
+  display: inline-block;
+  position: relative;
+  padding: 0 32rpx;
+  height: 100rpx;
+  box-sizing: border-box;
+}
+
+.tab-text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.active .tab-text {
+  color: #e93b3d;
+  font-weight: bold;
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background-color: #e93b3d;
+  border-radius: 3rpx;
+}
+
+.order-count {
+  position: absolute;
+  top: 20rpx;
+  right: 10rpx;
+  min-width: 36rpx;
+  padding: 0 8rpx;
+  line-height: 36rpx;
+  background: #e93b3d;
+  color: white;
+  border-radius: 18rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+
+/* 订单内容区 */
+.swiper {
+  flex: 1;
+}
+
+.order-list {
+  height: 100%;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+}
+
+/* 订单卡片样式 */
+.order-card {
+  margin: 20rpx 30rpx;
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 24rpx;
+  font-size: 26rpx;
+  color: #999;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-items {
+  padding: 20rpx 24rpx;
+}
+
+.order-item {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.order-item:last-child {
+  margin-bottom: 0;
+}
+
+.product-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  background: #f5f5f5;
+  margin-right: 24rpx;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.product-spec {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.product-price {
+  width: 200rpx;
+  padding: 10rpx 0;
+  text-align: right;
+  font-size: 28rpx;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.quantity {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.order-stats {
+  text-align: right;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  border-top: 1rpx solid #f5f5f5;
+  position: relative; /* 确保相对定位 */
+}
+
+.order-status {
+  position: absolute;
+  left: 20rpx; /* 左下角位置 */
+  bottom: 20rpx;
+  color: #07C160; /* 绿色表示已完成 */
+  font-weight: bold;
+}
+
+.order-stats text:first-child {
+  color: #666;
+  margin-right: 20rpx;
+}
+
+
+
+.order-stats text:last-child {
+  font-weight: bold;
+}
+
+.order-actions {
+  padding: 20rpx 24rpx;
+  text-align: right;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.action-btn {
+  display: inline-block;
+  margin-left: 20rpx;
+  font-size: 26rpx;
+  border-radius: 40rpx;
+  padding: 10rpx 30rpx;
+  line-height: normal;
+  min-height: auto;
+}
+
+.action-btn:after {
+  border: none;
+}
+
+.action-btn.secondary {
+  background: white;
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.action-btn.primary {
+  background: linear-gradient(90deg, #ff4633, #ff2b22);
+  color: white;
+  border: none;
+}
+
+/* 空状态 */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0 150rpx;
+}
+
+.empty-icon {
+  width: 280rpx;
+  height: 280rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+  color: #ccc;
+  margin-bottom: 50rpx;
+}
+
+.go-shopping {
+  background: linear-gradient(90deg, #ff4633, #ff2b22);
+  color: white;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  width: 240rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0;
+}
+
+.go-shopping::after {
+  border: none;
+}
+
+/* 刷新样式 */
+.refresher {
+  padding: 30rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.loading-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 15rpx;
+}
+
+/* 评价弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.review-modal {
+  width: 80%;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.close-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.rating-section {
+  padding: 30rpx;
+}
+
+.rating-title {
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.star {
+  width: 50rpx;
+  height: 50rpx;
+  margin: 0 10rpx;
+}
+
+.review-input {
+  padding: 0 30rpx 30rpx;
+}
+
+.review-input textarea {
+  width: 100%;
+  min-height: 200rpx;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.submit-btn {
+  margin: 0 30rpx 30rpx;
+  background: #f0a73a;
+  color: #fff;
+  border-radius: 50rpx;
+}

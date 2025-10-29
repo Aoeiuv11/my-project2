@@ -1,0 +1,12 @@
+<view class="goods-card">
+  <image src="{{goods.image}}" mode="aspectFill"></image>
+  <view class="info">
+    <view class="title">{{goods.name}}</view>
+    <view class="desc">{{goods.desc}}</view>
+    <view class="price-section">
+      <text class="price">¥{{goods.price}}</text>
+      <text class="original-price" wx:if="{{goods.originalPrice}}">¥{{goods.originalPrice}}</text>
+    </view>
+  </view>
+  <slot></slot>
+</view>

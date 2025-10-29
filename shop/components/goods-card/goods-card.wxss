@@ -1,0 +1,42 @@
+.goods-card {
+  display: flex;
+  padding: 15px;
+  background: #fff;
+  margin-bottom: 10px;
+}
+
+.goods-card image {
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
+  margin-right: 15px;
+}
+
+.goods-card .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.goods-card .title {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.goods-card .desc {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.goods-card .price-section {
+  font-size: 18px;
+  color: #ff6700;
+}
+
+.goods-card .original-price {
+  font-size: 12px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 5px;
+}

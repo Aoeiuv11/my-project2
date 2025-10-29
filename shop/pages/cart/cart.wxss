@@ -1,0 +1,162 @@
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.header-box {
+  position: fixed; /* 固定定位 */
+  top: 0; /* 置于顶部 */
+  left: 0; /* 左侧对齐 */
+  right: 0; /* 右侧对齐 */
+  width: 100%; /* 全宽 */
+  height: 90rpx; /* 高度 */
+  background-color: #FF8C00; /* 橙色背景 */
+  z-index: 10; /* 确保在内容上方 */
+  display: flex; /* 弹性布局 */
+  justify-content: center; /* 水平居中 */
+  align-items: center; /* 垂直居中 */
+}
+
+.title {
+
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.cart-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 50px;
+  margin-top: 70rpx;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease; /* 添加过渡效果 */
+}
+
+.checked-item {
+  background-color: #f5f5f5; /* 淡灰色背景 */
+  position: relative;
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.03);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 450rpx 0;
+}
+
+.cart-item checkbox {
+  margin-right: 10px;
+}
+
+.cart-item image {
+  width: 80px;
+  height: 80px;
+  margin-right: 15px;
+}
+
+.cart-item .info {
+  flex: 1;
+}
+
+.cart-item .title {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.cart-item .price {
+  font-size: 16px;
+  color: #ff6700;
+  margin-bottom: 10px;
+}
+
+.count-control {
+  display: flex;
+  align-items: center;
+}
+
+.count-control button {
+  margin: 0 5px;
+}
+
+.count-control input {
+  width: 40px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.delete {
+  color: #999;
+  font-size: 12px;
+  padding: 5px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.empty image {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 20px;
+}
+
+.empty text {
+  color: #999;
+  margin-bottom: 20px;
+}
+
+.cart-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 0 15px;
+}
+
+.cart-footer checkbox {
+  margin-right: 15px;
+}
+
+.total {
+  flex: 1;
+  text-align: right;
+  padding-right: 15px;
+}
+
+.price {
+  color: #ff6700;
+  font-size: 18px;
+}
+
+.checkout {
+  background: #ff6700;
+  color: #fff;
+  border-radius: 20px;
+  padding: 0 20px;
+  height: 36px;
+  line-height: 36px;
+  font-size: 14px;
+}

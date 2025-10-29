@@ -1,0 +1,5 @@
+<view class="cart-control">
+  <button size="mini" bindtap="decrease">-</button>
+  <input type="number" value="{{count}}" disabled />
+  <button size="mini" bindtap="increase">+</button>
+</view>

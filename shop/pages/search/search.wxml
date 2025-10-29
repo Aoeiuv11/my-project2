@@ -1,0 +1,69 @@
+<view class="search-page">
+  <!-- 顶部搜索栏 -->
+  <view class="search-top-bar">
+    <view class="search-input-wrapper">
+      <input 
+        value="{{keyword}}" 
+        placeholder="搜索商品" 
+        disabled 
+      />
+      <image 
+        src="/assets/icons/close.png" 
+        class="clear-icon" 
+        bindtap="clearSearch"
+      ></image>
+    </view>
+  </view>
+  
+  <!-- 商品列表容器 - 使用首页相同的类名和结构 -->
+  <scroll-view scroll-y class="goods-list" style="margin-top: 50px;">
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <image src="/assets/icons/loading.gif" class="loading-icon"></image>
+      <text>正在搜索中...</text>
+    </view>
+    
+    <view wx:else>
+      <!-- 搜索结果数量 -->
+      <view class="result-count">
+        共找到 <text class="highlight">{{searchResult.length}}</text> 个相关商品
+      </view>
+      
+      <!-- 使用和首页相同的商品列表结构 -->
+      <block wx:if="{{searchResult.length > 0}}">
+        <block wx:for="{{searchResult}}" wx:key="id">
+          <view 
+            class="goods-item" 
+            bindtap="navigateToDetail" 
+            data-id="{{item.id}}" 
+            data-index="{{index}}" 
+            data-item="{{item}}"
+          >
+            <image src="{{item.image}}" mode="aspectFill"></image>
+            <view class="goods-info">
+              <text class="goods-title">{{item.name}}</text>
+              <view class="goods-price">
+                <text>¥{{item.price}}</text>
+                <text class="original-price" wx:if="{{item.originalPrice}}">
+                  ¥{{item.originalPrice}}
+                </text>
+              </view>
+              <text class="goods-content">{{item.content}}</text>
+            </view>
+            <view class="add-cart" catchtap="addToCart" data-item="{{item}}">
+              <text>+</text>
+            </view>
+          </view>
+        </block>
+      </block>
+      
+      <!-- 没有搜索结果的情况 -->
+      <view wx:else class="no-result">
+        <image src="/assets/images/no-search-result.png" class="no-result-icon"></image>
+        <text class="no-result-text">没有找到"{{keyword}}"相关商品</text>
+        <text class="no-result-tip">请尝试其他关键词搜索</text>
+        <button class="back-btn" bindtap="clearSearch">返回首页</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>
